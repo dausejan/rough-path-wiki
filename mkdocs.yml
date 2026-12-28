@@ -1,7 +1,7 @@
 site_name: The Rough Path Wiki
 site_description: A living mathematical treatise on rough path theory
 site_author: Rough Path Wiki Contributors
-repo_url: https://github.com/YOUR-USERNAME/rough-path-wiki
+repo_url: https://github.com/dausejan/rough-path-wiki
 edit_uri: edit/main/docs/
 # site_url is auto-set by GitHub Pages; uncomment for custom domain:
 # site_url: https://roughpaths.org
