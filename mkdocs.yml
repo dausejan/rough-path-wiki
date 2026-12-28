@@ -1,7 +1,7 @@
 site_name: The Rough Path Wiki
 site_description: A living mathematical treatise on rough path theory
 site_author: Rough Path Wiki Contributors
-repo_url: https://github.com/dausejan/rough-path-wiki
+repo_url: https://github.com/YOUR-USERNAME/rough-path-wiki
 edit_uri: edit/main/docs/
 # site_url is auto-set by GitHub Pages; uncomment for custom domain:
 # site_url: https://roughpaths.org
@@ -43,6 +43,7 @@ plugins:
 markdown_extensions:
   - pymdownx.arithmatex:
       generic: true
+      smart_dollar: false
   - pymdownx.superfences
   - pymdownx.details
   - admonition
@@ -57,7 +58,6 @@ markdown_extensions:
 
 extra_javascript:
   - javascripts/mathjax.js
-  - https://polyfill.io/v3/polyfill.min.js?features=es6
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 
 extra_css:
