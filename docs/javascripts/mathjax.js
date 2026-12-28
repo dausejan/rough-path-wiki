@@ -1,17 +1,22 @@
 window.MathJax = {
   tex: {
-    inlineMath: [["\\(", "\\)"], ["$", "$"]],
-    displayMath: [["\\[", "\\]"], ["$$", "$$"]],
+    inlineMath: [["\\(", "\\)"]],
+    displayMath: [["\\[", "\\]"]],
     processEscapes: true,
     processEnvironments: true,
-    packages: {'[+]': ['ams', 'boldsymbol']}
+    packages: {'[+]': ['ams', 'boldsymbol', 'color']}
   },
   options: {
-    ignoreHtmlClass: ".*|",
-    processHtmlClass: "arithmatex"
+    processHtmlClass: "arithmatex",
+    ignoreHtmlClass: "no-mathjax"
+  },
+  startup: {
+    typeset: true
   }
 };
 
 document$.subscribe(() => {
-  MathJax.typesetPromise()
-})
+  if (typeof MathJax !== 'undefined') {
+    MathJax.typesetPromise();
+  }
+});
