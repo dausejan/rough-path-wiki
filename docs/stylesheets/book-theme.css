@@ -1,0 +1,563 @@
+/* ============================================================
+   Rough Path Wiki — Book-like theme
+   Inspired by Stochfieldsopedia and Friedli-Velenik (smbook)
+   ============================================================ */
+
+/* ---------- Fonts: Serif for body (book-like), Sans for headings ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Source+Sans+3:wght@400;600;700&display=swap');
+
+:root {
+  /* Academic color palette — deep burgundy like Stochfieldsopedia */
+  --rp-accent: #8c1c13;
+  --rp-accent-light: #b83a2e;
+  --rp-accent-bg: rgba(140, 28, 19, 0.06);
+  --rp-header-bg: #2c3e50;
+  --rp-header-fg: #ffffff;
+  --rp-text: #1a1a1a;
+  --rp-muted: #5a5a5a;
+  --rp-rule: #d0d0d0;
+  --rp-code-bg: #f5f5f5;
+  
+  /* Typography */
+  --rp-serif: 'Source Serif 4', 'Charter', 'Georgia', serif;
+  --rp-sans: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+  --rp-mono: 'SF Mono', 'Monaco', 'Consolas', monospace;
+}
+
+/* Dark mode adjustments */
+[data-md-color-scheme="slate"] {
+  --rp-accent: #e8a598;
+  --rp-accent-light: #f0b8ab;
+  --rp-accent-bg: rgba(232, 165, 152, 0.1);
+  --rp-header-bg: #1a2530;
+  --rp-text: #e0e0e0;
+  --rp-muted: #a9a6a0;
+  --rp-rule: #3a3a3a;
+  --rp-code-bg: #2a2a2a;
+}
+
+/* ---------- Base typography ---------- */
+body {
+  font-family: var(--rp-serif);
+  font-size: 1.8rem;
+  line-height: 1.75;
+  color: var(--rp-text);
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* Headings in sans-serif for contrast */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--rp-sans);
+  color: var(--rp-text);
+  text-align: left;
+}
+
+h1 {
+  font-size: 2.2em;
+  font-weight: 700;
+  border-bottom: 2px solid var(--rp-accent);
+  padding-bottom: 0.3em;
+  margin-bottom: 0.8em;
+}
+
+h2 {
+  font-size: 1.5em;
+  font-weight: 600;
+  font-variant: small-caps;
+  letter-spacing: 0.02em;
+  margin-top: 1.8em;
+  color: var(--rp-accent);
+}
+
+h3 {
+  font-size: 1.2em;
+  font-weight: 600;
+  margin-top: 1.5em;
+}
+
+/* ---------- Header: Book title page style ---------- */
+.md-header {
+  background: var(--rp-header-bg);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.md-header__title {
+  font-family: var(--rp-sans);
+  font-weight: 700;
+  font-size: 1.1em;
+}
+
+/* ---------- Navigation tabs: cleaner, book-like ---------- */
+.md-tabs {
+  background: var(--rp-header-bg);
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.md-tabs__link {
+  font-family: var(--rp-sans);
+  font-size: 0.85em;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.md-tabs__link:hover,
+.md-tabs__link--active {
+  opacity: 1;
+}
+
+/* ---------- Sidebar: cleaner navigation ---------- */
+.md-sidebar {
+  font-family: var(--rp-sans);
+}
+
+.md-nav__title {
+  font-family: var(--rp-sans);
+  font-weight: 700;
+  color: var(--rp-accent);
+  font-size: 0.85em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.md-nav__link {
+  font-size: 0.85em;
+}
+
+.md-nav__link--active {
+  color: var(--rp-accent);
+  font-weight: 600;
+}
+
+/* ---------- Content area: max-width like a book page ---------- */
+.md-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.md-content__inner {
+  padding: 2em 3em;
+}
+
+/* ---------- Theorem/Proof admonitions: framed like Stochfieldsopedia ---------- */
+.admonition {
+  border-left: 4px solid var(--rp-accent);
+  background: var(--rp-accent-bg);
+  border-radius: 0;
+  box-shadow: none;
+  margin: 1.5em 0;
+  padding: 0;
+  font-family: var(--rp-serif);
+}
+
+.admonition-title {
+  background: transparent !important;
+  border: none !important;
+  font-family: var(--rp-sans);
+  font-weight: 700;
+  font-size: 0.95em;
+  color: var(--rp-accent);
+  padding: 0.8em 1.2em 0.4em 1.2em !important;
+  margin: 0 !important;
+}
+
+.admonition-title::before {
+  display: none; /* Remove default icon */
+}
+
+.admonition > p,
+.admonition > ul,
+.admonition > ol {
+  padding: 0 1.2em;
+  margin: 0.4em 0;
+}
+
+.admonition > :last-child {
+  padding-bottom: 1em;
+}
+
+/* Theorem specific */
+.admonition.theorem {
+  border-left-color: var(--rp-accent);
+}
+
+.admonition.theorem .admonition-title {
+  color: var(--rp-accent);
+}
+
+/* Proof specific — different accent */
+.admonition.proof {
+  border-left-color: var(--rp-muted);
+  background: rgba(0,0,0,0.02);
+}
+
+.admonition.proof .admonition-title {
+  color: var(--rp-muted);
+  font-style: italic;
+}
+
+[data-md-color-scheme="slate"] .admonition.proof {
+  background: rgba(255,255,255,0.03);
+}
+
+/* Definition, Lemma, Proposition, etc. */
+.admonition.definition,
+.admonition.lemma,
+.admonition.proposition,
+.admonition.corollary {
+  border-left-color: #2c5f8a;
+  background: rgba(44, 95, 138, 0.06);
+}
+
+.admonition.definition .admonition-title,
+.admonition.lemma .admonition-title,
+.admonition.proposition .admonition-title,
+.admonition.corollary .admonition-title {
+  color: #2c5f8a;
+}
+
+/* Remark — subtle */
+.admonition.remark,
+.admonition.note {
+  border-left-color: var(--rp-muted);
+  background: rgba(0,0,0,0.02);
+}
+
+.admonition.remark .admonition-title,
+.admonition.note .admonition-title {
+  color: var(--rp-muted);
+}
+
+/* ---------- Links: academic style ---------- */
+.md-content a {
+  color: var(--rp-accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-bottom 0.15s;
+}
+
+.md-content a:hover {
+  border-bottom-color: var(--rp-accent);
+}
+
+/* ---------- Code blocks ---------- */
+.md-content code {
+  font-family: var(--rp-mono);
+  font-size: 0.85em;
+  background: var(--rp-code-bg);
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+}
+
+.md-content pre code {
+  background: transparent;
+  padding: 0;
+}
+
+/* ---------- Tables: book-style ---------- */
+.md-content table {
+  font-family: var(--rp-sans);
+  font-size: 0.9em;
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.5em 0;
+}
+
+.md-content table th {
+  background: var(--rp-accent-bg);
+  color: var(--rp-accent);
+  font-weight: 700;
+  text-align: left;
+  padding: 0.6em 1em;
+  border-bottom: 2px solid var(--rp-accent);
+}
+
+.md-content table td {
+  padding: 0.6em 1em;
+  border-bottom: 1px solid var(--rp-rule);
+}
+
+.md-content table tr:last-child td {
+  border-bottom: 2px solid var(--rp-accent);
+}
+
+/* ---------- Footnotes (citations): cleaner ---------- */
+.footnote {
+  font-family: var(--rp-sans);
+  font-size: 0.85em;
+  color: var(--rp-muted);
+  border-top: 1px solid var(--rp-rule);
+  margin-top: 3em;
+  padding-top: 1em;
+}
+
+.footnote-ref {
+  font-family: var(--rp-sans);
+  font-size: 0.75em;
+  font-weight: 600;
+}
+
+/* ---------- Math: ensure proper spacing ---------- */
+.arithmatex {
+  font-family: var(--rp-serif);
+}
+
+/* ---------- Horizontal rules: subtle ---------- */
+.md-content hr {
+  border: none;
+  border-top: 1px solid var(--rp-rule);
+  margin: 2.5em 0;
+}
+
+/* ---------- Blockquotes: book-style ---------- */
+.md-content blockquote {
+  border-left: 3px solid var(--rp-rule);
+  margin: 1.5em 0;
+  padding: 0.5em 1.5em;
+  color: var(--rp-muted);
+  font-style: italic;
+}
+
+/* ---------- Search: cleaner ---------- */
+.md-search__form {
+  background: rgba(255,255,255,0.1);
+  border-radius: 4px;
+}
+
+/* ---------- Footer ---------- */
+.md-footer {
+  background: var(--rp-header-bg);
+  font-family: var(--rp-sans);
+  font-size: 0.8em;
+}
+
+/* ---------- TOC sidebar (right side): book-like ---------- */
+.md-sidebar--secondary .md-nav__title {
+  font-size: 0.8em;
+}
+
+.md-sidebar--secondary .md-nav__link {
+  font-size: 0.8em;
+  padding: 0.3em 0;
+}
+
+/* ---------- Responsive: mobile book reading ---------- */
+@media (max-width: 768px) {
+  .md-content__inner {
+    padding: 1.5em 1em;
+  }
+  
+  body {
+    font-size: 1.6rem;
+    text-align: left; /* Justified text is hard on mobile */
+  }
+}
+
+/* ---------- Print styles: actual book printing ---------- */
+@media print {
+  .md-header, .md-tabs, .md-sidebar, .md-footer {
+    display: none !important;
+  }
+  
+  .md-content {
+    max-width: 100%;
+  }
+  
+  body {
+    font-size: 11pt;
+    text-align: justify;
+  }
+  
+  .admonition {
+    break-inside: avoid;
+    border: 1px solid #ccc;
+    border-left: 4px solid var(--rp-accent);
+  }
+  
+  h1, h2, h3 {
+    break-after: avoid;
+  }
+  
+  a {
+    color: var(--rp-text) !important;
+    text-decoration: none !important;
+  }
+}
+
+/* ---------- Custom color palette for MkDocs Material ---------- */
+:root {
+  --md-primary-fg-color: #2c3e50;
+  --md-primary-fg-color--light: #34495e;
+  --md-primary-fg-color--dark: #1a2530;
+  --md-accent-fg-color: #8c1c13;
+  --md-accent-fg-color--transparent: rgba(140, 28, 19, 0.1);
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #1a2530;
+  --md-primary-fg-color--light: #2c3e50;
+  --md-primary-fg-color--dark: #0d151c;
+  --md-accent-fg-color: #e8a598;
+  --md-accent-fg-color--transparent: rgba(232, 165, 152, 0.1);
+  --md-default-bg-color: #1e2830;
+  --md-code-bg-color: #2a3540;
+}
+
+/* ---------- Book header on homepage ---------- */
+.book-header {
+  text-align: center;
+  padding: 3em 2em;
+  margin: -2em -3em 2em -3em;
+  background: linear-gradient(135deg, var(--rp-header-bg) 0%, #1a2530 100%);
+  color: #ffffff;
+  border-bottom: 4px solid var(--rp-accent);
+}
+
+.book-header p {
+  margin: 0.5em 0;
+  text-align: center;
+}
+
+.book-header strong {
+  font-family: var(--rp-sans);
+  font-size: 1.4em;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.3em;
+}
+
+.book-header em {
+  font-size: 1em;
+  opacity: 0.8;
+  font-style: italic;
+}
+
+[data-md-color-scheme="slate"] .book-header {
+  background: linear-gradient(135deg, #0d151c 0%, #1a2530 100%);
+}
+
+/* ---------- Status badges in tables ---------- */
+.md-content table img {
+  vertical-align: middle;
+  margin: 0;
+}
+
+/* ---------- Hide navigation on homepage for cleaner look ---------- */
+.md-content > h1:first-child {
+  display: none; /* Hide the auto-generated H1 since we have book-header */
+}
+
+/* ---------- Alpha-style bibliography ---------- */
+.alpha-bibliography {
+  font-family: var(--rp-serif);
+  margin: 2em 0;
+}
+
+.bib-entry {
+  display: flex;
+  gap: 1em;
+  padding: 0.6em 0;
+  border-bottom: 1px solid var(--rp-rule);
+  align-items: baseline;
+}
+
+.bib-entry:last-child {
+  border-bottom: none;
+}
+
+.bib-label {
+  font-family: var(--rp-sans);
+  font-weight: 700;
+  font-size: 0.9em;
+  color: var(--rp-accent);
+  min-width: 5em;
+  flex-shrink: 0;
+}
+
+.bib-text {
+  flex: 1;
+  font-size: 0.95em;
+  line-height: 1.6;
+}
+
+.bib-text em {
+  font-style: italic;
+}
+
+/* Inline citation links */
+.md-content a[href*="#ref-"] {
+  font-family: var(--rp-sans);
+  font-size: 0.9em;
+  font-weight: 600;
+  color: var(--rp-accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.md-content a[href*="#ref-"]:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Alpha-style inline citation links ---------- */
+.cite-link {
+  font-family: var(--rp-sans);
+  font-size: 0.92em;
+  font-weight: 600;
+  color: var(--rp-accent);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 0 0.1em;
+}
+
+.cite-link:hover {
+  text-decoration: underline;
+  background: var(--rp-accent-bg);
+}
+
+/* ---------- Per-page references section ---------- */
+.page-references {
+  margin-top: 3em;
+  padding-top: 1.5em;
+  border-top: 2px solid var(--rp-accent);
+  font-family: var(--rp-serif);
+}
+
+.page-references-title {
+  font-family: var(--rp-sans);
+  font-size: 1.1em;
+  font-weight: 700;
+  font-variant: small-caps;
+  letter-spacing: 0.03em;
+  color: var(--rp-accent);
+  margin-bottom: 1em;
+  border: none;
+  padding: 0;
+}
+
+.page-ref-entry {
+  display: flex;
+  gap: 0.8em;
+  padding: 0.5em 0;
+  align-items: baseline;
+  font-size: 0.92em;
+  line-height: 1.6;
+}
+
+.page-ref-label {
+  font-family: var(--rp-sans);
+  font-weight: 700;
+  font-size: 0.9em;
+  color: var(--rp-accent);
+  min-width: 4.5em;
+  flex-shrink: 0;
+}
+
+.page-ref-text {
+  flex: 1;
+  color: var(--rp-muted);
+}
+
+.page-ref-text em {
+  font-style: italic;
+  color: var(--rp-text);
+}

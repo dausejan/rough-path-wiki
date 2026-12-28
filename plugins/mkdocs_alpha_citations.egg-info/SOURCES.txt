@@ -1,0 +1,8 @@
+setup.py
+alpha_citations/__init__.py
+mkdocs_alpha_citations.egg-info/PKG-INFO
+mkdocs_alpha_citations.egg-info/SOURCES.txt
+mkdocs_alpha_citations.egg-info/dependency_links.txt
+mkdocs_alpha_citations.egg-info/entry_points.txt
+mkdocs_alpha_citations.egg-info/requires.txt
+mkdocs_alpha_citations.egg-info/top_level.txt

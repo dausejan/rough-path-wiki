@@ -1,0 +1,83 @@
+site_name: The Rough Path Wiki
+site_description: A living mathematical treatise on rough path theory
+site_author: Rough Path Wiki Contributors
+repo_url: https://github.com/YOUR-USERNAME/rough-path-wiki
+edit_uri: edit/main/docs/
+# site_url is auto-set by GitHub Pages; uncomment for custom domain:
+# site_url: https://roughpaths.org
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  font:
+    text: Source Serif 4
+    code: SF Mono
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+
+plugins:
+  - search
+  - alpha_citations:
+      bib_dir: "docs/bibliography/bib"
+      bibliography_page: "bibliography/references/"
+
+markdown_extensions:
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.superfences
+  - pymdownx.details
+  - admonition
+  - pymdownx.tabbed:
+      alternate_style: true
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://polyfill.io/v3/polyfill.min.js?features=es6
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+extra_css:
+  - stylesheets/book-theme.css
+
+nav:
+  - Home: index.md
+  - Foundations:
+      - Introduction: foundations/introduction.md
+      - Notations: foundations/notations.md
+      - "Chapter 1 — The space of rough paths": foundations/chapter-1.md
+      - "Chapter 2 — Brownian motion as a rough path": foundations/chapter-2.md
+      - "Chapter 4 — Integration against rough paths": foundations/chapter-4.md
+      - "Chapter 5": foundations/chapter-5.md
+  - Modern Topics:
+      - Branched Rough Paths: modern-topics/branched-rough-paths.md
+      - An Introduction to Stochastic Sewing: modern-topics/stochastic-sewing.md
+  - Recent Applications:
+      - Regularization by Noise: recent-applications/regularization-by-noise.md
+      - Stochastic Filtering: recent-applications/stochastic-filtering.md
+      - The Current Frontier:
+          - "Introduction to RSDEs": recent-applications/current-frontier/rsde-introduction.md
+  - Bibliography: bibliography/references.md
